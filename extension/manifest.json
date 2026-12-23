@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "随便存",
+  "version": "1.2.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAozfZnPOLrfAlR0oWLtwH6VVHvcWC70fsshi9FuLr7gYg9wNwgC0MsxIdtto/Kl5/6tQEz+VGV6qaYAtIypw0//Usj8n0SnkpqZquoA8dHuRiN4RRPnaBDM34o/pbs75tCE2an3vuKIUSGLzMCRaIokxRH61uo/JaKdcJBnB2UegsnA8SjG8tk01OMDo5PUmli4TXc4uoogb1fpzKddUzXraOesyx2FTrol9Cv99DqhaNvrW8UNEkZ7NOPrtLnRf1ndoWdXZYhxOfZkmV26ySdeyOxapD96hO/EG4W/SITAg9SEJS/ZCzqmuhKujT+JgUAsWX2ghkK+y2maWylgCw0QIDAQAB",
+  "description": "你只管收藏，归类它来。看封面和标题，把自己的小红书收藏分好类，能搜、能改，你确认后放进小红书专辑。记录只存在这个浏览器里",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3425/*",
+    "https://*.xhscdn.com/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {
+    "default_title": "打开随便存",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/*"
+      ],
+      "js": [
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}
